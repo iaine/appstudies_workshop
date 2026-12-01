@@ -4,5 +4,6 @@ title: 'Reference'
 
 ## Glossary
 
-This is a placeholder file. Please add content here. 
+APK - Android Package File. The Android file format. 
 
+SDK - Software Development Kit. 
