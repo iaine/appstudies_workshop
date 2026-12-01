@@ -5,7 +5,7 @@
 # ensuring that the author list and other fields remain accurate.
 
 cff-version: 1.2.0
-title: FIXME
+title: AppStudies Workshop
 message: >-
   Please cite this lesson using the information in this file
   when you refer to it in publications, and/or if you
@@ -16,7 +16,6 @@ authors:
   - given-names: FIXME
     family-names: FIXME
 abstract: >-
-  FIXME Replace this with a short abstract describing the
-  lesson, e.g. its target audience and main intended
-  learning objectives.
+  This is a Workshop to introduce users to the 
+  App Studies workflow. 
 license: CC-BY-4.0
