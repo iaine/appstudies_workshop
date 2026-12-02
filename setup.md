@@ -2,8 +2,7 @@
 title: Setup
 ---
 
-FIXME: Setup instructions live in this document. Please specify the tools and
-the data sets the Learner needs to have installed.
+
 
 ## Data Sets
 
@@ -16,14 +15,35 @@ Download the [data zip file](https://example.com/FIXME) and unzip it to your Des
 
 ## Software Setup
 
+You will need a recent copy of [Gephi](https://gephi.org). It needs to be over version 11.1 or the plugin will not work.
+
+You will need the App Studies plugin to enable version timelines. 
+
 ::::::::::::::::::::::::::::::::::::::: discussion
 
 ### Details
 
-Setup for different systems can be presented in dropdown menus via a `spoiler`
-tag. They will join to this discussion block, so you can give a general overview
-of the software used in this lesson here and fill out the individual operating
-systems (and potentially add more, e.g. online setup) in the solutions blocks.
+Please install the software using pip in a virtual environment if you are not using Anaconda. 
+
+#### Set up virtual environment
+
+```{python}
+python -m venv venv
+```
+Will use Python to create a virtual environment. 
+
+```{python}
+source venv/bin/activate
+```
+Will activate the virtual environment. 
+
+#### Install CIM Apps Package
+
+```{python}
+pip install git+https://github.com/iaine/app_histories
+```
+
+This will install the CIM Apps package along with the dependencies.
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::
 
