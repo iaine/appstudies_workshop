@@ -1,6 +1,6 @@
 ---
 title: "Trackers"
-teaching: 80 # teaching time in minutes
+teaching: 15 # teaching time in minutes
 exercises: 20 # exercise time in minutes
 ---
 
@@ -50,13 +50,6 @@ Set the layout to Force Atlas 2. You may need a stronger gravity for this.
 
 Set up the appearance. Go to appearance. 
 
-If using flows, we can set up appearance of the nodes to track forms of modality. 
-
-* modality - the initial modality
-
-* modality-effective - the combination of modalities
-
-* modality-primary - the main modality of the flow. 
-
+What happens when you change the relationship to type or kind? 
 
 If you enable the timeline, you can get observe the change over time. 

@@ -4,12 +4,12 @@ teaching: 80 # teaching time in minutes
 exercises: 20 # exercise time in minutes
 ---
 
-#Data flows
+# Data flows
 Here we can use the network code to explore the software in the applications to use it as a lens into other things. 
 
 :::::::::::::::::::::::::::::::::::::: questions 
 
-- How can we use the archives to explore App archives?
+- How can we use the data flows to explore change?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -27,6 +27,10 @@ Install Gephi and the App Studies plugin to enable timelines.
 ## Flows
 
 We can explore data flows to explore media history in data flows. 
+
+This code relies building a graph of how data potentially flows within the app. This resulting network nodes are tested against known model or file classifications that exist within the code.
+
+The flows network contructs the files that the Gephi plugin will read. 
 
 ### Set Up
 

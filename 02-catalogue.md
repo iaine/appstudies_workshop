@@ -1,7 +1,7 @@
 ---
-title: "Using Markdown"
+title: "AndroZoo Catalogue"
 teaching: 10 # teaching time in minutes
-exercises: 2 # exercise time in minutes
+exercises: 10 # exercise time in minutes
 ---
 
 ## Metadata

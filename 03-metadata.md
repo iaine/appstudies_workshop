@@ -1,7 +1,7 @@
 ---
-title: "Using Markdown"
-teaching: 10 # teaching time in minutes
-exercises: 2 # exercise time in minutes
+title: "Metadata, Permissions and Activities"
+teaching: 60 # teaching time in minutes
+exercises: 20 # exercise time in minutes
 ---
 
 ## Metadata and Catalogues
@@ -16,6 +16,8 @@ exercises: 2 # exercise time in minutes
 
 - Understand the AndroZoo catalogue
 - Use metadata to augment that catalogue
+- Trace permission changes over a series of apps
+- Trace Language change in reference files. 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -35,33 +37,90 @@ cim-apps metadata - -apk-dir <dir> - - outdir <output>
 Before we go any further, we need to import the various libraries. 
 
 ```{python}
+import pandas as pd
+import os
+from cim_app_histories.general.helpers import Helper
+from cim_app_histories.general.create_image import Animate
 
+
+json_files = [jsonfile for jsonfile in os.listdir("results/tiktok") if "metadata" in jsonfile]
+df = pd.DataFrame([pd.read_json("results/tiktok/" + p, typ="series") for p in json_files])
+df = df.sort_values('version_code')
+
+h = Helper()
+a = Animate()
 ```
 
+This loads the libraries that we will need and sets up the data for us by reading the metadata.jsonl files. 
+
+These files contain all the metadata that is extracted.
 ### Permissions
 
 The first thing that we will explore are the permissions. As app versions change over time, so do their permissions. These can be an interesting site of change to see how they change.
 
 ```{python}
-<insert code here>
+# use the permissions_changes method to create a dataframe. 
+p = h.permissions_changes(df, "permissions", 'permissionsadded', 'permissionsremoved')
+#use seaborn histogram to show the changes
+a.visualise_changes(p, 'permissionsadded', 'permissionsremoved', './permissions.png')
 ```
+
+QL what changes do you see here?
+
+
+### Launchers
+
+Some phone manufacturers develop their own user interfaces(UI) and have permissions that can access these UIs.
+
+```{python}
+l = h.get_launchers(df)
+
+a.visualise_launchers(l, 'launchers.png')
+```
+
 
 ### Activities
 
 Activities
 
+```{python}
+p = h.permissions_changes(df, "activities", 'activitiesadded', 'activitiesremoved')
+a.visualise_changes(p, 'activitiesadded', 'activitiesremoved', 'activities.png')
+```
+ 
+
 ### Languages
 
-In this exercise, we can use the resource files to explore the customisations to support varying questions. One is to explore the language features that are available in the application. 
+In this exercise, we can use the resource files to explore the customisations to support varying questions. 
+
+One is to explore the language features that are available in the application. Application developers can define
+template for specific languages, countries, or devices. These provide some evidence for specific language changes
+in the application that can be traced over time. 
+
+#### Filter by a Language
+
+In the first example, we will filter the data by the language names. These use the ISO Codes, so en for English,
+zh for Chinese. 
 
 ```{python}
-<insert code here>
+langs = h.localisation(df, "country", lang="en", contry="")
+a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')
 ```
 
 We further explore this by filtering the data by country to identify whether there are changes or anomalies. 
 
+#### Filter by Language and Country
+
+In the second example, we will focus on filtering by a country code. 
+
+While language lets us trace the addition of languages in an application, filtering by country enables us to 
+explore focus on changes in specific territories. 
+
 ```{python}
-<insert code here>
+langs = h.localisation(df, "flatten", lang = "", contry="FR")
+a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')
 ```
 
-Does this enable a tracing of language change? When you focus by country, do you lose languages? 
+
+
+Q: Does this enable a tracing of language change? When you focus by country, do you lose languages? 
