@@ -69,8 +69,8 @@ contact: 'iain.emsley@warwick.ac.uk' # FIXME
 episodes: 
 - introduction.md
 - 01-short-introduction-to-apps.md
-- 02-metadata.md
-- 03-metaata.md
+- 02-catalogue.md
+- 03-metadata.md
 - 04-trackers.md
 - 05-dataflows.md
 
