@@ -255,7 +255,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="01-short-introduction-to-apps.html">2. Using Markdown</a>
+        <a href="01-short-introduction-to-apps.html">2. Introduction to App Studies</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -267,7 +267,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="02-catalogue.html">3. Using Markdown</a>
+        <a href="02-catalogue.html">3. AndroZoo Catalogue</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -279,7 +279,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="03-metadata.html">4. Using Markdown</a>
+        <a href="03-metadata.html">4. Metadata, Permissions and Activities</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -557,7 +557,7 @@ locally</li>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
-</section></section><section id="aio-01-short-introduction-to-apps"><p>Content from <a href="01-short-introduction-to-apps.html">Using Markdown</a></p>
+</section></section><section id="aio-01-short-introduction-to-apps"><p>Content from <a href="01-short-introduction-to-apps.html">Introduction to App Studies</a></p>
 <hr>
 <p>Last updated on 2026-12-02 |
 
@@ -611,7 +611,7 @@ Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
 </div>
-</section></section><section id="aio-02-catalogue"><p>Content from <a href="02-catalogue.html">Using Markdown</a></p>
+</section></section><section id="aio-02-catalogue"><p>Content from <a href="02-catalogue.html">AndroZoo Catalogue</a></p>
 <hr>
 <p>Last updated on 2026-12-02 |
 
@@ -663,7 +663,7 @@ Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  --></p>
 </div>
-</section></section><section id="aio-03-metadata"><p>Content from <a href="03-metadata.html">Using Markdown</a></p>
+</section></section><section id="aio-03-metadata"><p>Content from <a href="03-metadata.html">Metadata, Permissions and Activities</a></p>
 <hr>
 <p>Last updated on 2026-12-02 |
 
@@ -694,6 +694,8 @@ any links that you are not going to use.
 <ul>
 <li>Understand the AndroZoo catalogue</li>
 <li>Use metadata to augment that catalogue</li>
+<li>Trace permission changes over a series of apps</li>
+<li>Trace Language change in reference files.</li>
 </ul>
 </div>
 </div>
@@ -711,36 +713,81 @@ create your own, then run:</p>
 <p><code>{python} cim-apps metadata - -apk-dir &lt;dir&gt; - - outdir &lt;output&gt;</code></p>
 <p>Before we go any further, we need to import the various
 libraries.</p>
-<p>```{python}</p>
+<p>```{python} import pandas as pd import os from
+cim_app_histories.general.helpers import Helper from
+cim_app_histories.general.create_image import Animate</p>
+<p>json_files = [jsonfile for jsonfile in os.listdir(“results/tiktok”)
+if “metadata” in jsonfile] df =
+pd.DataFrame([pd.read_json(“results/tiktok/” + p, typ=“series”) for p in
+json_files]) df = df.sort_values(‘version_code’)</p>
+<p>h = Helper() a = Animate()</p>
 <pre><code>
+This loads the libraries that we will need and sets up the data for us by reading the metadata.jsonl files.
+
+These files contain all the metadata that is extracted.
 ### Permissions
 
 The first thing that we will explore are the permissions. As app versions change over time, so do their permissions. These can be an interesting site of change to see how they change.
 
 ```{python}
-&lt;insert code here&gt;</code></pre>
+# use the permissions_changes method to create a dataframe.
+p = h.permissions_changes(df, "permissions", 'permissionsadded', 'permissionsremoved')
+#use seaborn histogram to show the changes
+a.visualise_changes(p, 'permissionsadded', 'permissionsremoved', './permissions.png')</code></pre>
+<p>QL what changes do you see here?</p>
 </div>
 <div class="section level3">
-<h3 id="activities">Activities<a class="anchor" aria-label="anchor" href="#activities"></a>
+<h3 id="launchers">Launchers<a class="anchor" aria-label="anchor" href="#launchers"></a>
 </h3>
-<p>Activities</p>
+<p>Some phone manufacturers develop their own user interfaces(UI) and
+have permissions that can access these UIs.</p>
+<p>```{python} l = h.get_launchers(df)</p>
+<p>a.visualise_launchers(l, ‘launchers.png’)</p>
+<pre><code>
+
+### Activities
+
+Activities
+
+```{python}
+p = h.permissions_changes(df, "activities", 'activitiesadded', 'activitiesremoved')
+a.visualise_changes(p, 'activitiesadded', 'activitiesremoved', 'activities.png')</code></pre>
 </div>
 <div class="section level3">
 <h3 id="languages">Languages<a class="anchor" aria-label="anchor" href="#languages"></a>
 </h3>
 <p>In this exercise, we can use the resource files to explore the
-customisations to support varying questions. One is to explore the
-language features that are available in the application.</p>
-<p><code>{python} &lt;insert code here&gt;</code></p>
+customisations to support varying questions.</p>
+<p>One is to explore the language features that are available in the
+application. Application developers can define template for specific
+languages, countries, or devices. These provide some evidence for
+specific language changes in the application that can be traced over
+time.</p>
+<div class="section level4">
+<h4 id="filter-by-a-language">Filter by a Language<a class="anchor" aria-label="anchor" href="#filter-by-a-language"></a>
+</h4>
+<p>In the first example, we will filter the data by the language names.
+These use the ISO Codes, so en for English, zh for Chinese.</p>
+<p><code>{python} langs = h.localisation(df, "country", lang="en", contry="") a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')</code></p>
 <p>We further explore this by filtering the data by country to identify
 whether there are changes or anomalies.</p>
-<p><code>{python} &lt;insert code here&gt;</code></p>
-<p>Does this enable a tracing of language change? When you focus by
+</div>
+<div class="section level4">
+<h4 id="filter-by-language-and-country">Filter by Language and Country<a class="anchor" aria-label="anchor" href="#filter-by-language-and-country"></a>
+</h4>
+<p>In the second example, we will focus on filtering by a country
+code.</p>
+<p>While language lets us trace the addition of languages in an
+application, filtering by country enables us to explore focus on changes
+in specific territories.</p>
+<p><code>{python} langs = h.localisation(df, "flatten", lang = "", contry="FR") a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')</code></p>
+<p>Q: Does this enable a tracing of language change? When you focus by
 country, do you lose languages?</p>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
+</div>
 </div>
 </section></section><section id="aio-04-trackers"><p>Content from <a href="04-trackers.html">Trackers</a></p>
 <hr>
@@ -808,13 +855,7 @@ to create the graph:</p>
 <p>Set the layout to Force Atlas 2. You may need a stronger gravity for
 this.</p>
 <p>Set up the appearance. Go to appearance.</p>
-<p>If using flows, we can set up appearance of the nodes to track forms
-of modality.</p>
-<ul>
-<li><p>modality - the initial modality</p></li>
-<li><p>modality-effective - the combination of modalities</p></li>
-<li><p>modality-primary - the main modality of the flow.</p></li>
-</ul>
+<p>What happens when you change the relationship to type or kind?</p>
 <p>If you enable the timeline, you can get observe the change over time.
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
@@ -830,8 +871,11 @@ any links that you are not going to use.
 <div class="text-end">
           <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
         </div>
-<p>#Data flows Here we can use the network code to explore the software
-in the applications to use it as a lens into other things.</p>
+<div class="section level1">
+<h1 id="data-flows">Data flows<a class="anchor" aria-label="anchor" href="#data-flows"></a>
+</h1>
+<p>Here we can use the network code to explore the software in the
+applications to use it as a lens into other things.</p>
 <div class="overview card">
 <h2 class="card-header">Overview</h2>
 <div class="row g-0">
@@ -840,7 +884,7 @@ in the applications to use it as a lens into other things.</p>
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>How can we use the archives to explore App archives?</li>
+<li>How can we use the data flows to explore change?</li>
 </ul>
 </div>
 </div>
@@ -857,14 +901,20 @@ in the applications to use it as a lens into other things.</p>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="prep">Prep<a class="anchor" aria-label="anchor" href="#prep"></a>
+<div class="section level2">
+<h2 id="prep">Prep<a class="anchor" aria-label="anchor" href="#prep"></a>
 </h2>
-<hr class="half-width">
 <p>Install Gephi and the App Studies plugin to enable timelines.</p>
-</section><section><h2 class="section-heading" id="flows">Flows<a class="anchor" aria-label="anchor" href="#flows"></a>
+</div>
+<div class="section level2">
+<h2 id="flows">Flows<a class="anchor" aria-label="anchor" href="#flows"></a>
 </h2>
-<hr class="half-width">
 <p>We can explore data flows to explore media history in data flows.</p>
+<p>This code relies building a graph of how data potentially flows
+within the app. This resulting network nodes are tested against known
+model or file classifications that exist within the code.</p>
+<p>The flows network contructs the files that the Gephi plugin will
+read.</p>
 <div class="section level3">
 <h3 id="set-up">Set Up<a class="anchor" aria-label="anchor" href="#set-up"></a>
 </h3>
@@ -896,7 +946,8 @@ Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  --></p>
 </div>
-</section></section>
+</div>
+</div></section>
 </div>
     </main>
 </div>
