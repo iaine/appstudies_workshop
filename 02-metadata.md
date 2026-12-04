@@ -23,7 +23,9 @@ exercises: 20 # exercise time in minutes
 
 AndroZoo provides a catalogue that is generally used to extract the relevant APK files. 
 
-We can use it as a way of reading the archive.  
+As you might notice, the catalogue data is minimal and focused on its origina task. 
+
+This lesson will use extract metadata from the APKs and create a new CSV file.
 
 ### Prep
 
@@ -122,5 +124,21 @@ a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')
 ```
 
 
+::::::::::::::::::::::::::::::::::::: challenge 
 
-Q: Does this enable a tracing of language change? When you focus by country, do you lose languages? 
+## Challenge 1: What does languages provide?
+
+Does this enable a tracing of language change? 
+
+When you focus by country, do you lose languages? 
+
+:::::::::::::::::::::::: solution 
+
+## Output
+
+* Languages are not always explictly defined by custom files. 
+
+* Sometimes a language that you expect in a country does not appear, but does when a country is removed. 
+
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::

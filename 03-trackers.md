@@ -25,7 +25,9 @@ Install Gephi and the App Studies plugin to enable timelines.
 
 ## Trackers
 
-Software Development Kits (SDK) enable applications to use other platforms and software. However, they also pass across data on what is being used. 
+Software Development Kits (SDK) enable applications to use other platforms and software. However, they also pass across data on what is being used, such as logging in using Google. 
+
+We can use these to trace dependencies on other platforms, such as Google, over time. 
 
 ### Set Up
 
@@ -53,3 +55,21 @@ Set up the appearance. Go to appearance.
 What happens when you change the relationship to type or kind? 
 
 If you enable the timeline, you can get observe the change over time. 
+
+
+::::::::::::::::::::::::::::::::::::: challenge 
+
+## Challenge 1: How else can we use this?
+
+Exploring changing platforms can be useful to track their dependencies. 
+
+Waht other concept might be useful in potentially tracing?
+
+:::::::::::::::::::::::: solution 
+
+## Output
+
+* We can begin to test for the "splinternet" and specific platforms being used or not. 
+
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
