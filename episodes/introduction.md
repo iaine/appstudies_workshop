@@ -4,9 +4,11 @@ teaching: 10 # teaching time in minutes
 exercises: 0 # exercise time in minutes
 ---
 
+## Introduction
+
 :::::::::::::::::::::::::::::::::::::: questions 
 
-- How do you write a lesson using Markdown and `{sandpaper}`?
+- What is App Studies?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -20,6 +22,14 @@ exercises: 0 # exercise time in minutes
 ## Introduction
 
 In this workshop, we will look at App Studies in relation to Archives. 
+
+Applications, or apps, enable us to complete tasks and work with data. Once they ran single operations, 
+but increasingly are becoming complex processes that enable multiple functions. 
+
+This workshop's focus on Android Application Packaging Kit (APK) files using code and a known catalogue, AndroZoo. 
+
+The session will outline methods of engaging with the archives and using static analysis to engage with the 
+code as a data source. 
 
 ### Archives
 
