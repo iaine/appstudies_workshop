@@ -36,8 +36,6 @@ One of the challenges of exploring Android APKs is that their version history is
 
 The archive that this comes from is [AndroZoo](https://androzoo.uni.lu), a cybersecurity archive. 
 
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-
 ::::::::::::::::::::::::::::::::::::: challenge 
 
 ## Challenge 1: How can we consider the archive?
