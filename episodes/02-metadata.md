@@ -143,7 +143,4 @@ When you focus by country, do you lose languages?
 * Sometimes a language that you expect in a country does not appear, but does when a country is removed. 
 
 :::::::::::::::::::::::::::::::::
-
 ::::::::::::::::::::::::::::::::::::::::::::::::
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

@@ -4,8 +4,6 @@ teaching: 10 # teaching time in minutes
 exercises: 0 # exercise time in minutes
 ---
 
-## Introduction
-
 :::::::::::::::::::::::::::::::::::::: questions 
 
 - What is App Studies?
@@ -18,6 +16,7 @@ exercises: 0 # exercise time in minutes
 - Using App Studies for Humanities
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
 
 ## Introduction
 
@@ -59,5 +58,3 @@ As AndroZoo is a cyber security archive, what challenges might you face using it
 :::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

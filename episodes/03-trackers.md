@@ -73,7 +73,4 @@ Waht other concept might be useful in potentially tracing?
 * We can begin to test for the "splinternet" and specific platforms being used or not. 
 
 :::::::::::::::::::::::::::::::::
-
 ::::::::::::::::::::::::::::::::::::::::::::::::
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

@@ -81,7 +81,4 @@ What do you need to set in Gephi to arrange the media flows and use models?
 * We can also alter node size to find sany nodes with large incoming connections. 
 
 :::::::::::::::::::::::::::::::::
-
 ::::::::::::::::::::::::::::::::::::::::::::::::
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
