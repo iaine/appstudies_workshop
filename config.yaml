@@ -68,11 +68,10 @@ contact: 'iain.emsley@warwick.ac.uk' # FIXME
 # Order of episodes in your lesson
 episodes: 
 - introduction.md
-- 01-short-introduction-to-apps.md
-- 02-catalogue.md
-- 03-metadata.md
-- 04-trackers.md
-- 05-dataflows.md
+- 01-catalogue.md
+- 02-metadata.md
+- 03-trackers.md
+- 04-dataflows.md
 
 # Information for Learners
 learners: 
