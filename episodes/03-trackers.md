@@ -56,7 +56,6 @@ What happens when you change the relationship to type or kind?
 
 If you enable the timeline, you can get observe the change over time. 
 
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 

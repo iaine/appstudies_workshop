@@ -124,8 +124,6 @@ a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')
 ```
 
 
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-
 ::::::::::::::::::::::::::::::::::::: challenge 
 
 ## Challenge 1: What does languages provide?

@@ -36,7 +36,6 @@ python here
 `![Plot of Archives in a Plot](figure url){alt='alt text for
 accessibility purposes'}`
 
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
