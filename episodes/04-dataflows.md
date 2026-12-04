@@ -62,3 +62,22 @@ If using flows, we can set up appearance of the nodes to track forms of modality
 
 
 If you enable the timeline, you can get observe the change over time. 
+
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::: challenge 
+
+## Challenge 1: How can you show media flows?
+
+What do you need to set in Gephi to arrange the media flows?
+
+
+:::::::::::::::::::::::: solution 
+
+## Output
+
+
+
+:::::::::::::::::::::::::::::::::
+
+::::::::::::::::::::::::::::::::::::::::::::::::
