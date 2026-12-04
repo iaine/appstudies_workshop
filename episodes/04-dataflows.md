@@ -42,7 +42,7 @@ If you want to prepare your own, then please use the following Python to create 
 cim-apps flows --apk-dir <path> --outdir <path>
 ```
 
-This workflow can take time to explore the flows in the files. 
+This workflow can take time to explore the flows in the files. The APKs in the test directory can be used
 
 Run Gephi with the App Studies plugin installed and then open the folder to load all the *.flows.jsonl files. Append each file to the same graph. The timeline bar should be enabled. 
 
@@ -69,14 +69,16 @@ If you enable the timeline, you can get observe the change over time.
 
 ## Challenge 1: How can you show media flows?
 
-What do you need to set in Gephi to arrange the media flows?
+What do you need to set in Gephi to arrange the media flows and use models?
 
 
 :::::::::::::::::::::::: solution 
 
 ## Output
 
+* We can alter the appearance from modality to type. 
 
+* We can also alter node size to find sany nodes with large incoming connections. 
 
 :::::::::::::::::::::::::::::::::
 
