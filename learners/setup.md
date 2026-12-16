@@ -6,7 +6,7 @@ title: Setup
 
 ## Data Sets
 
-Download the [data zip file](data/workshop_apps.zip) and unzip it to your Desktop.
+Download the [data zip file](https://livewarwickac-my.sharepoint.com/my?id=%2Fpersonal%2Fu1875067%5Flive%5Fwarwick%5Fac%5Fuk%2FDocuments%2Fapp%5Fworkshop&ga=1&share=cgrv3GRyIXrzT6IIQ5yiHBBtEgUDiL3IXRQ8tBk%5F%5FgEqxhpbaQ) and unzip it to your Desktop.
 
 ## Software Setup
 
