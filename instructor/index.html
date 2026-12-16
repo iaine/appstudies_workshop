@@ -405,20 +405,32 @@ are not using Anaconda.</p>
 <div class="section level4">
 <h4 id="set-up-virtual-environment">Set up virtual environment<a class="anchor" aria-label="anchor" href="#set-up-virtual-environment"></a></h4>
 <p>If you are on a Mac, you may need to change python to python3.</p>
-<p><code>{python} python -m venv venv</code> We will use Python to
-create a virtual environment.</p>
-<p><code>{python} source venv/bin/activate</code> Will activate the
-virtual environment.</p>
-<p>You will need a Jupyter notebook and Pandas to run the code.</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a>pip install jupyter pandas</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a>python <span class="op">-</span>m venv venv</span></code></pre>
+</div>
+<p>We will use Python to create a virtual environment.</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a>source venv<span class="op">/</span><span class="bu">bin</span><span class="op">/</span>activate</span></code></pre>
+</div>
+<p>Will activate the virtual environment.</p>
+<p>You will need a Jupyter notebook and Pandas to run the code.</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a>pip install jupyter pandas</span></code></pre>
 </div>
 </div>
 <div class="section level4">
 <h4 id="install-cim-apps-package">Install CIM Apps Package<a class="anchor" aria-label="anchor" href="#install-cim-apps-package"></a></h4>
-<p><code>{python} pip install "cim_app_histories[viz] @ git+https://github.com/iaine/app_histories"</code></p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a>pip install <span class="st">"cim_app_histories[viz] @ git+https://github.com/iaine/app_histories"</span></span></code></pre>
+</div>
 <p>This will install the CIM Apps package along with the dependencies to
 analyse the code.</p>
 </div>
