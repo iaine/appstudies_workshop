@@ -29,12 +29,43 @@ Here we use the tool to explore the archives that our APKs come from.
 
 We will use the dummy catalogue data to create a scatter plot. 
 
-```{python}
-python here
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
 ```
 
-`![Plot of Archives in a Plot](figure url){alt='alt text for
-accessibility purposes'}`
+Load in the catalogue data
+
+```python
+catalogue_df = pd.read_csv('catalogue.csv')
+catalogue_df.columns = ['sha256','sha5','md5','dexdate','dexsize','package','version','viruses', 'scandate', 'size','market']
+```
+
+Filter the data
+
+```python
+new_df = (
+    catalogue_df
+    .assign(market=catalogue_df['market'].str.split('|'))
+    .explode('market')
+    [['sha256', 'market']]
+    .reset_index(drop=True)
+)
+new_df
+```
+
+Let's visualise it
+
+```python
+plt.figure(figsize=(16, 8))
+sns.scatterplot(data=new_df, x="sha256", y="market")
+plt.xticks(rotation=45, ha='right', fontsize=6)
+plt.tight_layout()
+plt.savefig('markets.png')
+```
+
+`![Plot of Archives in a Plot](images/markets.png){alt='Scatterplot of markets in catalogue'}`
 
 
 ::::::::::::::::::::::::::::::::::::: challenge 
