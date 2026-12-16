@@ -39,8 +39,7 @@ If you want to prepare your own, then please use the following Python to create 
 cim-apps flows --apk-dir <path> --outdir <path>
 ```
 
-This workflow can take time to explore the flows in the files. The APKs in the test directory can be used
-This workflow can take time to explore the flows in the files. The APKs in the test directory can be used
+This workflow can take time to explore the flows in the files. The APKs in the test directory can be used.
 
 Run Gephi with the App Studies plugin installed. 
 
@@ -81,9 +80,7 @@ What do you need to set in Gephi to arrange the media flows and use models?
 ## Output
 
 * We can alter the appearance from modality to type. 
-* We can alter the appearance from modality to type. 
 
-* We can also alter node size to find sany nodes with large incoming connections. 
 * We can also alter node size to find sany nodes with large incoming connections. 
 
 :::::::::::::::::::::::::::::::::
@@ -103,7 +100,6 @@ Drop it onto the drag and drop part of flows viewer. You should see two buttons 
 The details section will provide details of the code, such as discovered model names.
 
 What might we begin to infer from this data? How does it link to the network above? 
-
 
 
 In this lesson, we construct a network to trace flows between inputs, processing methods, and endpoints, such as network calls. This enables a view onto the way that media is processed and where that can be augmented by using the timeline application in Gephi and AppStudies timeline plugin. 
