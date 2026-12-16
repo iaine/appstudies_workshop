@@ -21,6 +21,7 @@ Please install the software using pip in a virtual environment if you are not us
 #### Set up virtual environment
 
 If you are on a Mac, you may need to change python to python3. 
+
 ```{python}
 python -m venv venv
 ```
