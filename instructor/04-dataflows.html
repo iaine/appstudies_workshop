@@ -326,7 +326,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>DataFlows</h1>
-        <p>Last updated on 2026-12-04 |
+        <p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/carpentries/workbench-template-md/edit/main/episodes/04-dataflows.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -370,12 +370,16 @@ applications to use it as a lens into other things.</p>
 </div>
 <div class="section level2">
 <h2 id="flows">Flows<a class="anchor" aria-label="anchor" href="#flows"></a></h2>
-<p>We can explore data flows to explore media history in data flows.</p>
+<p>We can explore data flows to explore media history to follow the
+evolving relationships between media, such as video and audio, within an
+application. Through this, we can infer some of the network connections
+and begin to see whether these flows change, how, and what might be
+connected and where?</p>
 <p>This code relies building a graph of how data potentially flows
 within the app. This resulting network nodes are tested against known
-model or file classifications that exist within the code.</p>
-<p>The flows network contructs the files that the Gephi plugin will
-read.</p>
+model or file classifications that exist within the code. It is a form
+of static analysis. It traces code connections, but we cannot argue that
+all these flows constantly run.</p>
 <div class="section level3">
 <h3 id="set-up">Set Up<a class="anchor" aria-label="anchor" href="#set-up"></a></h3>
 <p>We will use the pre-prepared flows JSONL data.</p>
@@ -383,10 +387,15 @@ read.</p>
 to create the graph:</p>
 <p><code>{python} cim-apps flows --apk-dir &lt;path&gt; --outdir &lt;path&gt;</code></p>
 <p>This workflow can take time to explore the flows in the files. The
-APKs in the test directory can be used</p>
-<p>Run Gephi with the App Studies plugin installed and then open the
-folder to load all the *.flows.jsonl files. Append each file to the same
-graph. The timeline bar should be enabled.</p>
+APKs in the test directory can be used This workflow can take time to
+explore the flows in the files. The APKs in the test directory can be
+used</p>
+<p>Run Gephi with the App Studies plugin installed.</p>
+<p>Open the results/tiktok/flows folder to load all the *.flows.jsonl
+files.</p>
+<p>Select the option to either append these to an existing graph if you
+have opened a flows file or merge into a new graph.</p>
+<p>The timeline bar should be enabled.</p>
 </div>
 <div class="section level3">
 <h3 id="exercise">Exercise<a class="anchor" aria-label="anchor" href="#exercise"></a></h3>
@@ -410,7 +419,8 @@ time.</p>
 flows?</h3>
 <div class="callout-content">
 <p>What do you need to set in Gephi to arrange the media flows and use
-models?</p>
+models? What do you need to set in Gephi to arrange the media flows and
+use models?</p>
 </div>
 </div>
 </div>
@@ -421,19 +431,45 @@ models?</p>
   Output
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ul><li><p>We can alter the appearance from modality to type.</p></li>
+<li><p>We can alter the appearance from modality to type.</p></li>
+<li><p>We can also alter node size to find sany nodes with large
+incoming connections.</p></li>
 <li><p>We can also alter node size to find sany nodes with large
 incoming connections.</p></li>
 </ul></div>
 </div>
 </div>
 </div>
-<!--
+</div>
+<div class="section level3">
+<h3 id="what-listens-and-watches">What listens and watches?<a class="anchor" aria-label="anchor" href="#what-listens-and-watches"></a></h3>
+<p>The timeline helps us find the networks. We can also explore the data
+using <a href="https://iaine.github.io/app_histories/viewer/sankey.html" class="external-link">Flows
+Viewer</a> to expore individual files in closer form.</p>
+</div>
+<div class="section level3">
+<h3 id="exercise-1">Exercise<a class="anchor" aria-label="anchor" href="#exercise-1"></a></h3>
+<p>Take one of the flows files from the data.</p>
+<p>Drop it onto the drag and drop part of flows viewer. You should see
+two buttons and a graph.</p>
+<p>The details section will provide details of the code, such as
+discovered model names.</p>
+<p>What might we begin to infer from this data? How does it link to the
+network above?</p>
+<p>In this lesson, we construct a network to trace flows between inputs,
+processing methods, and endpoints, such as network calls. This enables a
+view onto the way that media is processed and where that can be
+augmented by using the timeline application in Gephi and AppStudies
+timeline plugin.</p>
+<p>We return to questions of time. Application histories do not provide
+manufacturing dates. Instead we use the application version as a
+substitute marker. <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
- -->
+ --></p>
 </div>
 </div>
 </div>
@@ -477,7 +513,7 @@ any links that you are not going to use.
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
 		</div>
 		</footer></div> <!-- / div.container -->
 	<div id="to-top">
@@ -499,8 +535,8 @@ any links that you are not going to use.
   "url": "https://carpentries.github.io/workbench-template-md/instructor/04-dataflows.html",
   "identifier": "https://carpentries.github.io/workbench-template-md/instructor/04-dataflows.html",
   "dateCreated": "2026-12-01",
-  "dateModified": "2026-12-04",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-16",
+  "datePublished": "2026-12-16"
 }
 
   </script><script>

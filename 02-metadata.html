@@ -237,6 +237,7 @@
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
         <ul><li><a href="#metadata-and-catalogues">Metadata and Catalogues</a></li>
+<li><a href="#metadata-overviews">Metadata overviews</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -333,7 +334,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Metadata, Permissions and Activities</h1>
-        <p>Last updated on 2026-12-04 |
+        <p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/carpentries/workbench-template-md/edit/main/episodes/02-metadata.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -344,6 +345,7 @@
         </div>
 
         
+
 <section><h2 class="section-heading" id="metadata-and-catalogues">Metadata and Catalogues<a class="anchor" aria-label="anchor" href="#metadata-and-catalogues"></a></h2>
 <hr class="half-width"><div class="overview card">
 <h2 class="card-header">Overview</h2>
@@ -385,11 +387,11 @@ libraries.</p>
 <p>```{python} import pandas as pd import os from
 cim_app_histories.general.helpers import Helper from
 cim_app_histories.general.create_image import Animate</p>
-<p>json_files = [jsonfile for jsonfile in os.listdir(“results/tiktok”)
-if “metadata” in jsonfile] df =
-pd.DataFrame([pd.read_json(“results/tiktok/” + p, typ=“series”) for p in
-json_files]) df = df.sort_values(‘version_code’)</p>
 <p>h = Helper() a = Animate()</p>
+<p>json_files = [jsonfile for jsonfile in
+os.listdir(“results/tiktok/metadata/”) if “metadata” in jsonfile] df =
+pd.DataFrame([pd.read_json(“results/tiktok/metadata/” + p, typ=“series”)
+for p in json_files]) df = df.sort_values(‘version_code’)</p>
 <pre><code>
 This loads the libraries that we will need and sets up the data for us by reading the metadata.jsonl files.
 
@@ -434,7 +436,7 @@ time.</p>
 <h4 id="filter-by-a-language">Filter by a Language<a class="anchor" aria-label="anchor" href="#filter-by-a-language"></a></h4>
 <p>In the first example, we will filter the data by the language names.
 These use the ISO Codes, so en for English, zh for Chinese.</p>
-<p><code>{python} langs = h.localisation(df, "country", lang="en", contry="") a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')</code></p>
+<p><code>{python} langs = h.localisation(df, "country", lang="en", contry="") a.visualise_langs(langs,'./langs.png')</code></p>
 <p>We further explore this by filtering the data by country to identify
 whether there are changes or anomalies.</p>
 </div>
@@ -445,7 +447,7 @@ code.</p>
 <p>While language lets us trace the addition of languages in an
 application, filtering by country enables us to explore focus on changes
 in specific territories.</p>
-<p><code>{python} langs = h.localisation(df, "flatten", lang = "", contry="FR") a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')</code></p>
+<p><code>{python} langs = h.localisation(df, "flatten", lang = "", contry="FR") a.visualise_langs(langs,'./cntry.png')</code></p>
 <div id="challenge-1-what-does-languages-provide" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -466,7 +468,7 @@ in specific territories.</p>
   Output
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ul><li><p>Languages are not always explictly defined by custom
 files.</p></li>
@@ -476,11 +478,25 @@ appear, but does when a country is removed.</p></li>
 </div>
 </div>
 </div>
-<!--
+</div>
+</div>
+</section><section><h2 class="section-heading" id="metadata-overviews">Metadata overviews<a class="anchor" aria-label="anchor" href="#metadata-overviews"></a></h2>
+<hr class="half-width"><p>We can use an online tool, the <a href="https://iaine.github.io/app_histories/viewer/metadata.html" class="external-link">App
+Histories metadata viewer</a>, to compare the metadata file details.</p>
+<div class="section level3">
+<h3 id="exercise">Exercise<a class="anchor" aria-label="anchor" href="#exercise"></a></h3>
+<p>Drop the metadata files onto the drag and drop part of the viewer.
+You should see a graph.</p>
+<p>The details section will provide details of the code, such as
+languages.</p>
+<p>What might we begin to infer from this data?</p>
+<p>In this lesson, we look at some of the metadata that can be
+extracted. We focus on the growth of permissions and activities over
+time. We also look at the custom languages that are used and ways of
+filtering them. <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
- -->
-</div>
+ --></p>
 </div>
 </section></div> <!-- / div.lesson-content -->
     </main><!-- / main#main-content.main-content --><nav class="bottom-pagination mx-md-4" aria-label="Previous and Next Chapter Bottom"><div class="d-block d-sm-block d-md-none">
@@ -520,7 +536,7 @@ any links that you are not going to use.
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
 		</div>
 		</footer></div> <!-- / div.container -->
 	<div id="to-top">
@@ -542,8 +558,8 @@ any links that you are not going to use.
   "url": "https://carpentries.github.io/workbench-template-md/02-metadata.html",
   "identifier": "https://carpentries.github.io/workbench-template-md/02-metadata.html",
   "dateCreated": "2026-12-01",
-  "dateModified": "2026-12-04",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-16",
+  "datePublished": "2026-12-16"
 }
 
   </script><script>
