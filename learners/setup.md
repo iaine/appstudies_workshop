@@ -6,13 +6,13 @@ title: Setup
 
 ## Data Sets
 
-Download the [data zip file](https://livewarwickac-my.sharepoint.com/:f:/g/personal/u1875067_live_warwick_ac_uk/IgDv3GRyIXrzT6IIQ5yiHBBtAbmEiMcq9awz5k7F5oVlpRo) and unzip it to your Desktop.
+Download the [data zip file](data/workshop_apps.zip) and unzip it to your Desktop.
 
 ## Software Setup
 
 You will need a recent copy of [Gephi](https://gephi.org). It needs to be over version 11.1 or the plugin will not work.
 
-You will need the App Studies plugin to enable version timelines. It is available from the data set link. 
+You will need the App Studies plugin to enable version timelines. It is available from the data set zip file. 
 
 ::::::::::::::::::::::::::::::::::::::: discussion
 
