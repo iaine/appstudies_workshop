@@ -44,13 +44,12 @@ import os
 from cim_app_histories.general.helpers import Helper
 from cim_app_histories.general.create_image import Animate
 
-
-json_files = [jsonfile for jsonfile in os.listdir("results/tiktok") if "metadata" in jsonfile]
-df = pd.DataFrame([pd.read_json("results/tiktok/" + p, typ="series") for p in json_files])
-df = df.sort_values('version_code')
-
 h = Helper()
 a = Animate()
+
+json_files = [jsonfile for jsonfile in os.listdir("results/tiktok/metadata/") if "metadata" in jsonfile]
+df = pd.DataFrame([pd.read_json("results/tiktok/metadata/" + p, typ="series") for p in json_files])
+df = df.sort_values('version_code')
 ```
 
 This loads the libraries that we will need and sets up the data for us by reading the metadata.jsonl files. 
@@ -106,7 +105,7 @@ zh for Chinese.
 
 ```{python}
 langs = h.localisation(df, "country", lang="en", contry="")
-a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')
+a.visualise_langs(langs,'./langs.png')
 ```
 
 We further explore this by filtering the data by country to identify whether there are changes or anomalies. 
@@ -120,11 +119,9 @@ explore focus on changes in specific territories.
 
 ```{python}
 langs = h.localisation(df, "flatten", lang = "", contry="FR")
-a.visualise_langs(langs,'/Users/u1875067/Desktop/langs.png')
+a.visualise_langs(langs,'./cntry.png')
 ```
 
-
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
@@ -143,5 +140,18 @@ When you focus by country, do you lose languages?
 * Sometimes a language that you expect in a country does not appear, but does when a country is removed. 
 
 :::::::::::::::::::::::::::::::::
-
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+## Metadata overviews
+
+We can use an online tool, the [App Histories metadata viewer](https://iaine.github.io/app_histories/viewer/metadata.html), to compare the metadata file details. 
+
+### Exercise
+
+Drop the metadata files onto the drag and drop part of the viewer. You should see a graph. 
+
+The details section will provide details of the code, such as languages.
+
+What might we begin to infer from this data?
+
+In this lesson, we look at some of the metadata that can be extracted. We focus on the growth of permissions and activities over time. We also look at the custom languages that are used and ways of filtering them. 

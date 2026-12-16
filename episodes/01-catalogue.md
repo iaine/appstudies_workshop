@@ -4,8 +4,6 @@ teaching: 10 # teaching time in minutes
 exercises: 10 # exercise time in minutes
 ---
 
-## Metadata
-
 :::::::::::::::::::::::::::::::::::::: questions 
 
 - How can we use the archives to explore App archives?
@@ -18,6 +16,8 @@ exercises: 10 # exercise time in minutes
 - Using App Studies for Humanities
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+## Metadata
 
 AndroZoo provides a catalogue that is generally used to extract the relevant APK files. 
 
@@ -36,7 +36,6 @@ python here
 `![Plot of Archives in a Plot](figure url){alt='alt text for
 accessibility purposes'}`
 
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
@@ -55,5 +54,4 @@ Consider the names and the time in both the plot and the catalogue data?
 * Sometimes there are multiple sources.
 
 :::::::::::::::::::::::::::::::::
-
 ::::::::::::::::::::::::::::::::::::::::::::::::
