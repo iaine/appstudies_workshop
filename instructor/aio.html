@@ -481,7 +481,7 @@ any links that you are not going to use.
 </div>
 </section></section><section id="aio-01-catalogue"><p>Content from <a href="01-catalogue.html">AndroZoo Catalogue</a></p>
 <hr>
-<p>Last updated on 2026-12-04 |
+<p>Last updated on 2026-12-16 |
 
         <a href="https://github.com/carpentries/workbench-template-md/edit/main/episodes/01-catalogue.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 20 minutes</p>
@@ -526,8 +526,44 @@ relevant APK files.</p>
 <p>Here we use the tool to explore the archives that our APKs come
 from.</p>
 <p>We will use the dummy catalogue data to create a scatter plot.</p>
-<p><code>{python} python here</code></p>
-<p><code>![Plot of Archives in a Plot](figure url){alt='alt text for accessibility purposes'}</code></p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code></pre>
+</div>
+<p>Load in the catalogue data</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a>catalogue_df <span class="op">=</span> pd.read_csv(<span class="st">'catalogue.csv'</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a>catalogue_df.columns <span class="op">=</span> [<span class="st">'sha256'</span>,<span class="st">'sha5'</span>,<span class="st">'md5'</span>,<span class="st">'dexdate'</span>,<span class="st">'dexsize'</span>,<span class="st">'package'</span>,<span class="st">'version'</span>,<span class="st">'viruses'</span>, <span class="st">'scandate'</span>, <span class="st">'size'</span>,<span class="st">'market'</span>]</span></code></pre>
+</div>
+<p>Filter the data</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a>new_df <span class="op">=</span> (</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a>    catalogue_df</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a>    .assign(market<span class="op">=</span>catalogue_df[<span class="st">'market'</span>].<span class="bu">str</span>.split(<span class="st">'|'</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a>    .explode(<span class="st">'market'</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a>    [[<span class="st">'sha256'</span>, <span class="st">'market'</span>]]</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a>    .reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a>)</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a>new_df</span></code></pre>
+</div>
+<p>Let’s visualise it</p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">8</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a>sns.scatterplot(data<span class="op">=</span>new_df, x<span class="op">=</span><span class="st">"sha256"</span>, y<span class="op">=</span><span class="st">"market"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>, fontsize<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a>plt.tight_layout()</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>plt.savefig(<span class="st">'markets.png'</span>)</span></code></pre>
+</div>
+<p><code>![Plot of Archives in a Plot](images/markets.png){alt='Scatterplot of markets in catalogue'}</code></p>
 <div id="challenge-1-how-can-we-consider-the-archive" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -550,7 +586,7 @@ data?</p>
   Output
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ul>
 <li><p>Chinese stores are included.</p></li>
@@ -707,7 +743,7 @@ in specific territories.</p>
   Output
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ul>
 <li><p>Languages are not always explictly defined by custom
