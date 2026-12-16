@@ -6,18 +6,13 @@ title: Setup
 
 ## Data Sets
 
-<!--
-FIXME: place any data you want learners to use in `episodes/data` and then use
-       a relative link ( [data zip file](data/lesson-data.zip) ) to provide a
-       link to it, replacing the example.com link.
--->
-Download the [data zip file](https://example.com/FIXME) and unzip it to your Desktop
+Download the [data zip file](https://livewarwickac-my.sharepoint.com/:f:/g/personal/u1875067_live_warwick_ac_uk/IgDv3GRyIXrzT6IIQ5yiHBBtAbmEiMcq9awz5k7F5oVlpRo) and unzip it to your Desktop.
 
 ## Software Setup
 
 You will need a recent copy of [Gephi](https://gephi.org). It needs to be over version 11.1 or the plugin will not work.
 
-You will need the App Studies plugin to enable version timelines. 
+You will need the App Studies plugin to enable version timelines. It is available from the data set link. 
 
 ::::::::::::::::::::::::::::::::::::::: discussion
 
@@ -27,48 +22,30 @@ Please install the software using pip in a virtual environment if you are not us
 
 #### Set up virtual environment
 
+If you are on a Mac, you may need to change python to python3. 
 ```{python}
 python -m venv venv
 ```
-Will use Python to create a virtual environment. 
+We will use Python to create a virtual environment. 
 
 ```{python}
 source venv/bin/activate
 ```
 Will activate the virtual environment. 
 
+You will need a Jupyter notebook and Pandas to run the code. 
+
+```python
+pip install jupyter pandas
+```
+
 #### Install CIM Apps Package
 
 ```{python}
-pip install git+https://github.com/iaine/app_histories
+pip install "cim_app_histories[viz] @ git+https://github.com/iaine/app_histories"
 ```
 
-This will install the CIM Apps package along with the dependencies.
+This will install the CIM Apps package along with the dependencies to analyse the code. 
+
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::
-
-:::::::::::::::: spoiler
-
-### Windows
-
-Use PuTTY
-
-::::::::::::::::::::::::
-
-:::::::::::::::: spoiler
-
-### MacOS
-
-Use Terminal.app
-
-::::::::::::::::::::::::
-
-
-:::::::::::::::: spoiler
-
-### Linux
-
-Use Terminal
-
-::::::::::::::::::::::::
-

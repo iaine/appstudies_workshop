@@ -20,7 +20,15 @@ exercises: 0 # exercise time in minutes
 
 ## Introduction
 
-In this workshop, we will look at App Studies in relation to Archives. 
+In this workshop, we will look at App Studies in relation to Archives. [App studies](https://appstudies.org) is a  field that examines apps and app ecosystems as cultural, economic, and political phenomena across countries and regions.
+
+Applications, or apps, enable us to complete tasks and work with data. Once they ran single operations, 
+but increasingly are becoming complex processes that enable multiple functions. 
+
+This workshop's focus on Android Application Packaging Kit (APK) files using code and a known catalogue, AndroZoo. 
+
+The session will outline methods of engaging with the archives and using static analysis to engage with the 
+code as a data source. 
 
 Applications, or apps, enable us to complete tasks and work with data. Once they ran single operations, 
 but increasingly are becoming complex processes that enable multiple functions. 
@@ -32,9 +40,11 @@ code as a data source.
 
 ### Archives
 
-One of the challenges of exploring Android APKs is that their version history is occluded by updates. By default, platforms like Play offer the latest version of an application and hide earlier versions. Others like APKPure a limited history. 
+One of the challenges of exploring Android APKs is that their version history is occluded by updates. By default, platforms like Play offer the latest version of an application and hide earlier versions. Others, like APKPure, offer limited access to older versions. 
 
-The archive that this comes from is [AndroZoo](https://androzoo.uni.lu), a cybersecurity archive. 
+The archive that this comes from is [AndroZoo](https://androzoo.uni.lu), a cybersecurity archive. It is a curated archive that enables us to access versions of apps that enable a historical view.
+
+The archive does need an API key and [registration](https://androzoo.uni.lu/access).
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
@@ -56,3 +66,5 @@ As AndroZoo is a cyber security archive, what challenges might you face using it
 :::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+AndroZoo provides a [downloadable catalogue](https://androzoo.uni.lu/api_doc).
