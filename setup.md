@@ -22,12 +22,12 @@ Please install the software using pip in a virtual environment if you are not us
 
 If you are on a Mac, you may need to change python to python3. 
 
-```{python}
+```python
 python -m venv venv
 ```
 We will use Python to create a virtual environment. 
 
-```{python}
+```python
 source venv/bin/activate
 ```
 Will activate the virtual environment. 
@@ -40,7 +40,7 @@ pip install jupyter pandas
 
 #### Install CIM Apps Package
 
-```{python}
+```python
 pip install "cim_app_histories[viz] @ git+https://github.com/iaine/app_histories"
 ```
 
