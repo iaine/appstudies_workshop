@@ -30,6 +30,14 @@ This workshop's focus on Android Application Packaging Kit (APK) files using cod
 The session will outline methods of engaging with the archives and using static analysis to engage with the 
 code as a data source. 
 
+Applications, or apps, enable us to complete tasks and work with data. Once they ran single operations, 
+but increasingly are becoming complex processes that enable multiple functions. 
+
+This workshop's focus on Android Application Packaging Kit (APK) files using code and a known catalogue, AndroZoo. 
+
+The session will outline methods of engaging with the archives and using static analysis to engage with the 
+code as a data source. 
+
 ### Archives
 
 One of the challenges of exploring Android APKs is that their version history is occluded by updates. By default, platforms like Play offer the latest version of an application and hide earlier versions. Others, like APKPure, offer limited access to older versions. 

@@ -40,6 +40,7 @@ cim-apps flows --apk-dir <path> --outdir <path>
 ```
 
 This workflow can take time to explore the flows in the files. The APKs in the test directory can be used
+This workflow can take time to explore the flows in the files. The APKs in the test directory can be used
 
 Run Gephi with the App Studies plugin installed. 
 
@@ -72,6 +73,7 @@ If you enable the timeline, you can get observe the change over time.
 ## Challenge 1: How can you show media flows?
 
 What do you need to set in Gephi to arrange the media flows and use models?
+What do you need to set in Gephi to arrange the media flows and use models?
 
 
 :::::::::::::::::::::::: solution 
@@ -79,7 +81,9 @@ What do you need to set in Gephi to arrange the media flows and use models?
 ## Output
 
 * We can alter the appearance from modality to type. 
+* We can alter the appearance from modality to type. 
 
+* We can also alter node size to find sany nodes with large incoming connections. 
 * We can also alter node size to find sany nodes with large incoming connections. 
 
 :::::::::::::::::::::::::::::::::
