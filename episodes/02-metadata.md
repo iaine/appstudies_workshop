@@ -103,7 +103,7 @@ a.visualise_launchers(l, 'launchers.png')
 
 Activities
 
-```{python}
+```python
 p = h.permissions_changes(df, "activities", 'activitiesadded', 'activitiesremoved')
 a.visualise_changes(p, 'activitiesadded', 'activitiesremoved', 'activities.png')
 ```
@@ -119,10 +119,9 @@ in the application that can be traced over time.
 
 #### Filter by a Language
 
-In the first example, we will filter the data by the language names. These use the ISO Codes, so en for English,
-zh for Chinese. 
+In the first example, we will filter the data by the language names. These use the ISO Codes, so en for English, zh for Chinese. 
 
-```{python}
+```python
 langs = h.localisation(df, "country", lang="en", contry="")
 a.visualise_langs(langs,'./langs.png')
 ```
@@ -136,11 +135,10 @@ In the second example, we will focus on filtering by a country code.
 While language lets us trace the addition of languages in an application, filtering by country enables us to 
 explore focus on changes in specific territories. 
 
-```{python}
+```python
 langs = h.localisation(df, "flatten", lang = "", contry="FR")
 a.visualise_langs(langs,'./cntry.png')
 ```
-
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
