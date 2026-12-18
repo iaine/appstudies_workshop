@@ -50,11 +50,13 @@ a = Animate()
 json_files = [jsonfile for jsonfile in os.listdir("results/tiktok/metadata/") if "metadata" in jsonfile]
 df = pd.DataFrame([pd.read_json("results/tiktok/metadata/" + p, typ="series") for p in json_files])
 df = df.sort_values('version_code')
+
 ```
 
 This loads the libraries that we will need and sets up the data for us by reading the metadata.jsonl files. 
 
 These files contain all the metadata that is extracted.
+
 ### Permissions
 
 The first thing that we will explore are the permissions. As app versions change over time, so do their permissions. These can be an interesting site of change to see how they change.
@@ -92,12 +94,14 @@ One thing it does not show is the timeline of external factors. Given that this 
 
 Some phone manufacturers develop their own user interfaces(UI) and have permissions that can access these UIs.
 
-```{python}
+```python
 l = h.get_launchers(df)
 
 a.visualise_launchers(l, 'launchers.png')
+
 ```
 
+We can use these to trace ways in which the User Interface is customised and who make the changes. 
 
 ### Activities
 
