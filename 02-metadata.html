@@ -334,7 +334,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Metadata, Permissions and Activities</h1>
-        <p>Last updated on 2026-12-16 |
+        <p>Last updated on 2026-12-18 |
 
         <a href="https://github.com/carpentries/workbench-template-md/edit/main/episodes/02-metadata.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -381,31 +381,77 @@ CSV file.</p>
 <h3 id="prep">Prep<a class="anchor" aria-label="anchor" href="#prep"></a></h3>
 <p>You can use the dummy data for metadata.jsonl files If you want to
 create your own, then run:</p>
-<p><code>{python} cim-apps metadata - -apk-dir &lt;dir&gt; - - outdir &lt;output&gt;</code></p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a>cim<span class="op">-</span>apps metadata <span class="op">-</span> <span class="op">-</span>apk<span class="op">-</span><span class="bu">dir</span> <span class="op">&lt;</span><span class="bu">dir</span><span class="op">&gt;</span> <span class="op">-</span> <span class="op">-</span> outdir <span class="op">&lt;</span>output<span class="op">&gt;</span></span></code></pre>
+</div>
 <p>Before we go any further, we need to import the various
 libraries.</p>
-<p>```{python} import pandas as pd import os from
-cim_app_histories.general.helpers import Helper from
-cim_app_histories.general.create_image import Animate</p>
-<p>h = Helper() a = Animate()</p>
-<p>json_files = [jsonfile for jsonfile in
-os.listdir(“results/tiktok/metadata/”) if “metadata” in jsonfile] df =
-pd.DataFrame([pd.read_json(“results/tiktok/metadata/” + p, typ=“series”)
-for p in json_files]) df = df.sort_values(‘version_code’)</p>
-<pre><code>
-This loads the libraries that we will need and sets up the data for us by reading the metadata.jsonl files.
-
-These files contain all the metadata that is extracted.
-### Permissions
-
-The first thing that we will explore are the permissions. As app versions change over time, so do their permissions. These can be an interesting site of change to see how they change.
-
-```{python}
-# use the permissions_changes method to create a dataframe.
-p = h.permissions_changes(df, "permissions", 'permissionsadded', 'permissionsremoved')
-#use seaborn histogram to show the changes
-a.visualise_changes(p, 'permissionsadded', 'permissionsremoved', './permissions.png')</code></pre>
-<p>QL what changes do you see here?</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="im">import</span> os</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="im">from</span> cim_app_histories.general.helpers <span class="im">import</span> Helper</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1" aria-label="code-block-2-4"></a><span class="im">from</span> cim_app_histories.general.create_image <span class="im">import</span> Animate</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1" aria-label="code-block-2-5"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1" aria-label="code-block-2-6"></a>h <span class="op">=</span> Helper()</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1" aria-label="code-block-2-7"></a>a <span class="op">=</span> Animate()</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1" aria-label="code-block-2-8"></a></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1" aria-label="code-block-2-9"></a>json_files <span class="op">=</span> [jsonfile <span class="cf">for</span> jsonfile <span class="kw">in</span> os.listdir(<span class="st">"results/tiktok/metadata/"</span>) <span class="cf">if</span> <span class="st">"metadata"</span> <span class="kw">in</span> jsonfile]</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1" aria-label="code-block-2-10"></a>df <span class="op">=</span> pd.DataFrame([pd.read_json(<span class="st">"results/tiktok/metadata/"</span> <span class="op">+</span> p, typ<span class="op">=</span><span class="st">"series"</span>) <span class="cf">for</span> p <span class="kw">in</span> json_files])</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1" aria-label="code-block-2-11"></a>df <span class="op">=</span> df.sort_values(<span class="st">'version_code'</span>)</span></code></pre>
+</div>
+<p>This loads the libraries that we will need and sets up the data for
+us by reading the metadata.jsonl files.</p>
+<p>These files contain all the metadata that is extracted. ###
+Permissions</p>
+<p>The first thing that we will explore are the permissions. As app
+versions change over time, so do their permissions. These can be an
+interesting site of change to see how they change.</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="co"># use the permissions_changes method to create a dataframe. </span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a>p <span class="op">=</span> h.permissions_changes(df, <span class="st">"permissions"</span>, <span class="st">'permissionsadded'</span>, <span class="st">'permissionsremoved'</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="co">#use seaborn histogram to show the changes</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a>a.visualise_changes(p, <span class="st">'permissionsadded'</span>, <span class="st">'permissionsremoved'</span>, <span class="st">'./permissions.png'</span>)</span></code></pre>
+</div>
+<div id="challenge-2-what-does-permissions-provide" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="challenge-2-what-does-permissions-provide" class="callout-inner">
+<h3 class="callout-title">Challenge 2: What does permissions
+provide?</h3>
+<div class="callout-content">
+<p>Does this enable a tracing of permissions change?</p>
+<p>One thing it does not show is the timeline of external factors. Given
+that this is TikTok, what might we need to consider?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1">
+  Output
+  </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div class="accordion-body">
+<ul><li><p>It shows the growth (and occasional removal) of permissions be
+requested.</p></li>
+<li><p>The growth might raise questions about data being
+tracked.</p></li>
+<li><p>The TikTok threats and its eventual separation into two
+versions.</p></li>
+</ul></div>
+</div>
+</div>
+</div>
 </div>
 <div class="section level3">
 <h3 id="launchers">Launchers<a class="anchor" aria-label="anchor" href="#launchers"></a></h3>
@@ -419,7 +465,7 @@ have permissions that can access these UIs.</p>
 
 Activities
 
-```{python}
+```python
 p = h.permissions_changes(df, "activities", 'activitiesadded', 'activitiesremoved')
 a.visualise_changes(p, 'activitiesadded', 'activitiesremoved', 'activities.png')</code></pre>
 </div>
@@ -436,7 +482,12 @@ time.</p>
 <h4 id="filter-by-a-language">Filter by a Language<a class="anchor" aria-label="anchor" href="#filter-by-a-language"></a></h4>
 <p>In the first example, we will filter the data by the language names.
 These use the ISO Codes, so en for English, zh for Chinese.</p>
-<p><code>{python} langs = h.localisation(df, "country", lang="en", contry="") a.visualise_langs(langs,'./langs.png')</code></p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a>langs <span class="op">=</span> h.localisation(df, <span class="st">"country"</span>, lang<span class="op">=</span><span class="st">"en"</span>, contry<span class="op">=</span><span class="st">""</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a>a.visualise_langs(langs,<span class="st">'./langs.png'</span>)</span></code></pre>
+</div>
 <p>We further explore this by filtering the data by country to identify
 whether there are changes or anomalies.</p>
 </div>
@@ -447,28 +498,33 @@ code.</p>
 <p>While language lets us trace the addition of languages in an
 application, filtering by country enables us to explore focus on changes
 in specific territories.</p>
-<p><code>{python} langs = h.localisation(df, "flatten", lang = "", contry="FR") a.visualise_langs(langs,'./cntry.png')</code></p>
-<div id="challenge-1-what-does-languages-provide" class="callout challenge">
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a>langs <span class="op">=</span> h.localisation(df, <span class="st">"flatten"</span>, lang <span class="op">=</span> <span class="st">""</span>, contry<span class="op">=</span><span class="st">"FR"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a>a.visualise_langs(langs,<span class="st">'./cntry.png'</span>)</span></code></pre>
+</div>
+<div id="challenge-2-what-does-languages-provide" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
 <span class="callout-header">Challenge</span>
-<div id="challenge-1-what-does-languages-provide" class="callout-inner">
-<h3 class="callout-title">Challenge 1: What does languages provide?</h3>
+<div id="challenge-2-what-does-languages-provide" class="callout-inner">
+<h3 class="callout-title">Challenge 2: What does languages provide?</h3>
 <div class="callout-content">
 <p>Does this enable a tracing of language change?</p>
 <p>When you focus by country, do you lose languages?</p>
 </div>
 </div>
 </div>
-<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
 <div class="accordion-item">
-<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
-  <h4 class="accordion-header" id="headingSolution1">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2">
   Output
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <ul><li><p>Languages are not always explictly defined by custom
 files.</p></li>
@@ -558,8 +614,8 @@ any links that you are not going to use.
   "url": "https://carpentries.github.io/workbench-template-md/02-metadata.html",
   "identifier": "https://carpentries.github.io/workbench-template-md/02-metadata.html",
   "dateCreated": "2026-12-01",
-  "dateModified": "2026-12-16",
-  "datePublished": "2026-12-16"
+  "dateModified": "2026-12-18",
+  "datePublished": "2026-12-18"
 }
 
   </script><script>
