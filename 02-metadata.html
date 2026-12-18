@@ -405,8 +405,10 @@ libraries.</p>
 </div>
 <p>This loads the libraries that we will need and sets up the data for
 us by reading the metadata.jsonl files.</p>
-<p>These files contain all the metadata that is extracted. ###
-Permissions</p>
+<p>These files contain all the metadata that is extracted.</p>
+</div>
+<div class="section level3">
+<h3 id="permissions">Permissions<a class="anchor" aria-label="anchor" href="#permissions"></a></h3>
 <p>The first thing that we will explore are the permissions. As app
 versions change over time, so do their permissions. These can be an
 interesting site of change to see how they change.</p>
@@ -440,7 +442,7 @@ that this is TikTok, what might we need to consider?</p>
   Output
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <ul><li><p>It shows the growth (and occasional removal) of permissions be
 requested.</p></li>
@@ -457,17 +459,25 @@ versions.</p></li>
 <h3 id="launchers">Launchers<a class="anchor" aria-label="anchor" href="#launchers"></a></h3>
 <p>Some phone manufacturers develop their own user interfaces(UI) and
 have permissions that can access these UIs.</p>
-<p>```{python} l = h.get_launchers(df)</p>
-<p>a.visualise_launchers(l, ‘launchers.png’)</p>
-<pre><code>
-
-### Activities
-
-Activities
-
-```python
-p = h.permissions_changes(df, "activities", 'activitiesadded', 'activitiesremoved')
-a.visualise_changes(p, 'activitiesadded', 'activitiesremoved', 'activities.png')</code></pre>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a>l <span class="op">=</span> h.get_launchers(df)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a>a.visualise_launchers(l, <span class="st">'launchers.png'</span>)</span></code></pre>
+</div>
+<p>We can use these to trace ways in which the User Interface is
+customised and who make the changes.</p>
+</div>
+<div class="section level3">
+<h3 id="activities">Activities<a class="anchor" aria-label="anchor" href="#activities"></a></h3>
+<p>Activities</p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a>p <span class="op">=</span> h.permissions_changes(df, <span class="st">"activities"</span>, <span class="st">'activitiesadded'</span>, <span class="st">'activitiesremoved'</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a>a.visualise_changes(p, <span class="st">'activitiesadded'</span>, <span class="st">'activitiesremoved'</span>, <span class="st">'activities.png'</span>)</span></code></pre>
+</div>
 </div>
 <div class="section level3">
 <h3 id="languages">Languages<a class="anchor" aria-label="anchor" href="#languages"></a></h3>
@@ -482,11 +492,11 @@ time.</p>
 <h4 id="filter-by-a-language">Filter by a Language<a class="anchor" aria-label="anchor" href="#filter-by-a-language"></a></h4>
 <p>In the first example, we will filter the data by the language names.
 These use the ISO Codes, so en for English, zh for Chinese.</p>
-<div class="codewrapper sourceCode" id="cb5">
+<div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a>langs <span class="op">=</span> h.localisation(df, <span class="st">"country"</span>, lang<span class="op">=</span><span class="st">"en"</span>, contry<span class="op">=</span><span class="st">""</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a>a.visualise_langs(langs,<span class="st">'./langs.png'</span>)</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a>langs <span class="op">=</span> h.localisation(df, <span class="st">"country"</span>, lang<span class="op">=</span><span class="st">"en"</span>, contry<span class="op">=</span><span class="st">""</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a>a.visualise_langs(langs,<span class="st">'./langs.png'</span>)</span></code></pre>
 </div>
 <p>We further explore this by filtering the data by country to identify
 whether there are changes or anomalies.</p>
@@ -498,11 +508,11 @@ code.</p>
 <p>While language lets us trace the addition of languages in an
 application, filtering by country enables us to explore focus on changes
 in specific territories.</p>
-<div class="codewrapper sourceCode" id="cb6">
+<div class="codewrapper sourceCode" id="cb7">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a>langs <span class="op">=</span> h.localisation(df, <span class="st">"flatten"</span>, lang <span class="op">=</span> <span class="st">""</span>, contry<span class="op">=</span><span class="st">"FR"</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a>a.visualise_langs(langs,<span class="st">'./cntry.png'</span>)</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a>langs <span class="op">=</span> h.localisation(df, <span class="st">"flatten"</span>, lang <span class="op">=</span> <span class="st">""</span>, contry<span class="op">=</span><span class="st">"FR"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a>a.visualise_langs(langs,<span class="st">'./cntry.png'</span>)</span></code></pre>
 </div>
 <div id="challenge-2-what-does-languages-provide" class="callout challenge">
 <div class="callout-square">
@@ -524,7 +534,7 @@ in specific territories.</p>
   Output
   </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <ul><li><p>Languages are not always explictly defined by custom
 files.</p></li>
