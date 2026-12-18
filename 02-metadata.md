@@ -32,13 +32,13 @@ This lesson will use extract metadata from the APKs and create a new CSV file.
 You can use the dummy data for metadata.jsonl files
 If you want to create your own, then run:
 
-```{python}
+```python
 cim-apps metadata - -apk-dir <dir> - - outdir <output>
 ```
 
 Before we go any further, we need to import the various libraries. 
 
-```{python}
+```python
 import pandas as pd
 import os
 from cim_app_histories.general.helpers import Helper
@@ -59,14 +59,33 @@ These files contain all the metadata that is extracted.
 
 The first thing that we will explore are the permissions. As app versions change over time, so do their permissions. These can be an interesting site of change to see how they change.
 
-```{python}
+```python
 # use the permissions_changes method to create a dataframe. 
 p = h.permissions_changes(df, "permissions", 'permissionsadded', 'permissionsremoved')
 #use seaborn histogram to show the changes
 a.visualise_changes(p, 'permissionsadded', 'permissionsremoved', './permissions.png')
 ```
 
-QL what changes do you see here?
+::::::::::::::::::::::::::::::::::::: challenge 
+
+## Challenge 2: What does permissions provide?
+
+Does this enable a tracing of permissions change? 
+
+One thing it does not show is the timeline of external factors. Given that this is TikTok, what might we need to consider? 
+
+:::::::::::::::::::::::: solution 
+
+## Output
+
+* It shows the growth (and occasional removal) of permissions be requested. 
+
+* The growth might raise questions about data being tracked. 
+
+* The TikTok threats and its eventual separation into two versions.
+
+:::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 
 ### Launchers
@@ -84,7 +103,7 @@ a.visualise_launchers(l, 'launchers.png')
 
 Activities
 
-```{python}
+```python
 p = h.permissions_changes(df, "activities", 'activitiesadded', 'activitiesremoved')
 a.visualise_changes(p, 'activitiesadded', 'activitiesremoved', 'activities.png')
 ```
@@ -100,10 +119,9 @@ in the application that can be traced over time.
 
 #### Filter by a Language
 
-In the first example, we will filter the data by the language names. These use the ISO Codes, so en for English,
-zh for Chinese. 
+In the first example, we will filter the data by the language names. These use the ISO Codes, so en for English, zh for Chinese. 
 
-```{python}
+```python
 langs = h.localisation(df, "country", lang="en", contry="")
 a.visualise_langs(langs,'./langs.png')
 ```
@@ -117,15 +135,14 @@ In the second example, we will focus on filtering by a country code.
 While language lets us trace the addition of languages in an application, filtering by country enables us to 
 explore focus on changes in specific territories. 
 
-```{python}
+```python
 langs = h.localisation(df, "flatten", lang = "", contry="FR")
 a.visualise_langs(langs,'./cntry.png')
 ```
 
-
 ::::::::::::::::::::::::::::::::::::: challenge 
 
-## Challenge 1: What does languages provide?
+## Challenge 2: What does languages provide?
 
 Does this enable a tracing of language change? 
 

@@ -65,7 +65,7 @@ plt.tight_layout()
 plt.savefig('markets.png')
 ```
 
-`![Plot of Archives in a Plot](images/markets.png){alt='Scatterplot of markets in catalogue'}`
+![Plot of Archives in a Plot](images/markets.png){alt='Scatterplot of markets in catalogue'}
 
 
 ::::::::::::::::::::::::::::::::::::: challenge 
